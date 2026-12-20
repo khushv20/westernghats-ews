@@ -1,0 +1,1457 @@
+{
+  "meta": {
+    "mode": "demo",
+    "generatedAt": "2026-12-01T00:00:00.000Z",
+    "recordCount": 46,
+    "note": "Synthetic records for layout and workflow review. Not PARIVESH data.",
+    "sources": [
+      {
+        "id": "ec-state",
+        "name": "Environmental Clearance: State record",
+        "url": "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "fetchedAt": null,
+        "pages": 0,
+        "status": "not_run",
+        "rawCount": 37
+      },
+      {
+        "id": "fc-wildlife",
+        "name": "Wildlife Clearance: Online status",
+        "url": "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx",
+        "fetchedAt": null,
+        "pages": 0,
+        "status": "not_run",
+        "rawCount": 9
+      },
+      {
+        "id": "ec-search",
+        "name": "Environmental Clearance: Online search (all years)",
+        "url": "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA",
+        "fetchedAt": null,
+        "pages": 0,
+        "status": "not_run",
+        "rawCount": 13
+      }
+    ]
+  },
+  "records": [
+    {
+      "id": "wl-demo-wl-005",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/005",
+      "title": "Transmission line and substation, Jodhpur (demo)",
+      "proponent": "Demo Proponent 5",
+      "sector": "Thermal & Power",
+      "sectorRaw": "Thermal power",
+      "district": "Jodhpur",
+      "location": "",
+      "areaHa": 70.6,
+      "areaRaw": "70.6",
+      "clearanceType": "Wildlife",
+      "status": "Under Review",
+      "statusRaw": "Recommended by committee",
+      "dateSubmitted": "2026-10-23",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 6,
+      "riskReasons": [
+        "Thermal & Power sector (+3)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Medium footprint, 70.6 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-016",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/016",
+      "title": "Canal lining and lift irrigation scheme, Chittorgarh near Desert National Park (demo)",
+      "proponent": "Demo Proponent 16",
+      "sector": "Irrigation & Hydro",
+      "sectorRaw": "Irrigation",
+      "district": "Chittorgarh",
+      "location": "",
+      "areaHa": 65.6,
+      "areaRaw": "65.6",
+      "clearanceType": "Environmental",
+      "status": "Returned",
+      "statusRaw": "Returned to proponent",
+      "dateSubmitted": "2026-09-03",
+      "dateUpdated": "2026-10-04",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 5,
+      "riskReasons": [
+        "Irrigation & Hydro sector (+2)",
+        "Medium footprint, 65.6 ha (+1)",
+        "Mentions desert national park (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-039",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/039",
+      "title": "Four-lane highway upgrade, Bundi (demo)",
+      "proponent": "Demo Proponent 39",
+      "sector": "Roads & Highways",
+      "sectorRaw": "Highway",
+      "district": "Bundi",
+      "location": "",
+      "areaHa": 6.7,
+      "areaRaw": "6.7",
+      "clearanceType": "Environmental",
+      "status": "Rejected",
+      "statusRaw": "Rejected",
+      "dateSubmitted": "2026-08-31",
+      "dateUpdated": "2026-12-01",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 2,
+      "riskReasons": [
+        "Roads & Highways sector (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-002",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/002",
+      "title": "Sandstone quarry, Jodhpur (demo)",
+      "proponent": "Demo Proponent 2",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Jodhpur",
+      "location": "",
+      "areaHa": 37.1,
+      "areaRaw": "37.1",
+      "clearanceType": "Environmental",
+      "status": "Returned",
+      "statusRaw": "Returned to proponent",
+      "dateSubmitted": "2026-08-07",
+      "dateUpdated": "2026-12-01",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Medium footprint, 37.1 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-012",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/012",
+      "title": "Wind-solar hybrid project, Jodhpur in the Aravalli range (demo)",
+      "proponent": "Demo Proponent 12",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Wind",
+      "district": "Jodhpur",
+      "location": "",
+      "areaHa": 42,
+      "areaRaw": "42",
+      "clearanceType": "Environmental",
+      "status": "Withdrawn",
+      "statusRaw": "Withdrawn",
+      "dateSubmitted": "2026-07-03",
+      "dateUpdated": "2026-10-20",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Renewable Energy sector (+1)",
+        "Medium footprint, 42 ha (+1)",
+        "Mentions aravalli (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-009",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/009",
+      "title": "Limestone mining lease, Ajmer (demo)",
+      "proponent": "Demo Proponent 9",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Ajmer",
+      "location": "",
+      "areaHa": 67.6,
+      "areaRaw": "67.6",
+      "clearanceType": "Environmental",
+      "status": "Approved",
+      "statusRaw": "EC Granted",
+      "dateSubmitted": "2026-05-11",
+      "dateUpdated": "2026-12-01",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Medium footprint, 67.6 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-008",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/008",
+      "title": "Common waste treatment facility, Sirohi near Desert National Park (demo)",
+      "proponent": "Demo Proponent 8",
+      "sector": "Waste & Sanitation",
+      "sectorRaw": "Waste",
+      "district": "Sirohi",
+      "location": "",
+      "areaHa": 64.9,
+      "areaRaw": "64.9",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Under Process",
+      "dateSubmitted": "2026-05-05",
+      "dateUpdated": "2026-06-08",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Waste & Sanitation sector (+1)",
+        "Medium footprint, 64.9 ha (+1)",
+        "Mentions desert national park (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-044",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/044",
+      "title": "Transmission line and substation, Bhilwara (demo)",
+      "proponent": "Demo Proponent 44",
+      "sector": "Thermal & Power",
+      "sectorRaw": "Thermal power",
+      "district": "Bhilwara",
+      "location": "",
+      "areaHa": 163.7,
+      "areaRaw": "163.7",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Under Process",
+      "dateSubmitted": "2026-03-31",
+      "dateUpdated": "2026-07-21",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 5,
+      "riskReasons": [
+        "Thermal & Power sector (+3)",
+        "Large footprint, 163.7 ha (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-026",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/026",
+      "title": "Solar power park, Banswara (demo)",
+      "proponent": "Demo Proponent 26",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Solar",
+      "district": "Banswara",
+      "location": "",
+      "areaHa": 251.2,
+      "areaRaw": "251.2",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2026-02-11",
+      "dateUpdated": "2026-03-05",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Renewable Energy sector (+1)",
+        "Large footprint, 251.2 ha (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-022",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/022",
+      "title": "Four-lane highway upgrade, Alwar (demo)",
+      "proponent": "Demo Proponent 22",
+      "sector": "Roads & Highways",
+      "sectorRaw": "Highway",
+      "district": "Alwar",
+      "location": "",
+      "areaHa": 54.2,
+      "areaRaw": "54.2",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2026-01-04",
+      "dateUpdated": "2026-12-01",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Roads & Highways sector (+2)",
+        "Medium footprint, 54.2 ha (+1)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-020",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/020",
+      "title": "Limestone mining lease, Churu near Desert National Park (demo)",
+      "proponent": "Demo Proponent 20",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Churu",
+      "location": "",
+      "areaHa": 37.5,
+      "areaRaw": "37.5",
+      "clearanceType": "Wildlife",
+      "status": "Under Review",
+      "statusRaw": "Under examination",
+      "dateSubmitted": "2025-12-27",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 8,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Medium footprint, 37.5 ha (+1)",
+        "Mentions desert national park (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-028",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/028",
+      "title": "Transmission line and substation, Karauli (demo)",
+      "proponent": "Demo Proponent 28",
+      "sector": "Thermal & Power",
+      "sectorRaw": "Thermal power",
+      "district": "Karauli",
+      "location": "",
+      "areaHa": 22.8,
+      "areaRaw": "22.8",
+      "clearanceType": "Environmental",
+      "status": "Approved",
+      "statusRaw": "EC Granted",
+      "dateSubmitted": "2025-12-05",
+      "dateUpdated": "2026-03-19",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Thermal & Power sector (+3)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-017",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/017",
+      "title": "Textile processing unit, Jaipur (demo)",
+      "proponent": "Demo Proponent 17",
+      "sector": "Industrial",
+      "sectorRaw": "Industrial",
+      "district": "Jaipur",
+      "location": "",
+      "areaHa": 49.1,
+      "areaRaw": "49.1",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2025-11-21",
+      "dateUpdated": "2026-05-15",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Industrial sector (+2)",
+        "Medium footprint, 49.1 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-023",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/023",
+      "title": "Rail line doubling, Bikaner (demo)",
+      "proponent": "Demo Proponent 23",
+      "sector": "Railways",
+      "sectorRaw": "Railways",
+      "district": "Bikaner",
+      "location": "",
+      "areaHa": 66.5,
+      "areaRaw": "66.5",
+      "clearanceType": "Environmental",
+      "status": "Rejected",
+      "statusRaw": "Rejected",
+      "dateSubmitted": "2025-09-17",
+      "dateUpdated": "2026-06-03",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Railways sector (+2)",
+        "Medium footprint, 66.5 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-046",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/046",
+      "title": "Canal lining and lift irrigation scheme, Ajmer (demo)",
+      "proponent": "Demo Proponent 46",
+      "sector": "Irrigation & Hydro",
+      "sectorRaw": "Irrigation",
+      "district": "Ajmer",
+      "location": "",
+      "areaHa": 68.3,
+      "areaRaw": "68.3",
+      "clearanceType": "Environmental",
+      "status": "Approved",
+      "statusRaw": "EC Granted",
+      "dateSubmitted": "2025-09-03",
+      "dateUpdated": "2026-01-07",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Irrigation & Hydro sector (+2)",
+        "Medium footprint, 68.3 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-007",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/007",
+      "title": "Wind-solar hybrid project, Churu (demo)",
+      "proponent": "Demo Proponent 7",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Wind",
+      "district": "Churu",
+      "location": "",
+      "areaHa": 39.6,
+      "areaRaw": "39.6",
+      "clearanceType": "Environmental",
+      "status": "Proposed",
+      "statusRaw": "Submitted",
+      "dateSubmitted": "2025-05-26",
+      "dateUpdated": "2026-03-30",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 2,
+      "riskReasons": [
+        "Renewable Energy sector (+1)",
+        "Medium footprint, 39.6 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-034",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/034",
+      "title": "Marble and granite mining lease, Banswara (demo)",
+      "proponent": "Demo Proponent 34",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Banswara",
+      "location": "",
+      "areaHa": 54.9,
+      "areaRaw": "54.9",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2025-04-27",
+      "dateUpdated": "2026-01-27",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Medium footprint, 54.9 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-013",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/013",
+      "title": "Solar power park, Ajmer (demo)",
+      "proponent": "Demo Proponent 13",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Solar",
+      "district": "Ajmer",
+      "location": "",
+      "areaHa": 9.2,
+      "areaRaw": "9.2",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2025-03-18",
+      "dateUpdated": "2025-04-28",
+      "extra": {},
+      "riskLevel": "Low",
+      "riskScore": 1,
+      "riskReasons": [
+        "Renewable Energy sector (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-004",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/004",
+      "title": "Rail line doubling, Churu (demo)",
+      "proponent": "Demo Proponent 4",
+      "sector": "Railways",
+      "sectorRaw": "Railways",
+      "district": "Churu",
+      "location": "",
+      "areaHa": 49,
+      "areaRaw": "49",
+      "clearanceType": "Environmental",
+      "status": "Proposed",
+      "statusRaw": "Submitted",
+      "dateSubmitted": "2025-01-14",
+      "dateUpdated": "2025-05-25",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Railways sector (+2)",
+        "Medium footprint, 49 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-036",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/036",
+      "title": "Solar power park, Chittorgarh (demo)",
+      "proponent": "Demo Proponent 36",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Solar",
+      "district": "Chittorgarh",
+      "location": "",
+      "areaHa": 4.8,
+      "areaRaw": "4.8",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Under Process",
+      "dateSubmitted": "2024-12-23",
+      "dateUpdated": "2025-01-10",
+      "extra": {},
+      "riskLevel": "Low",
+      "riskScore": 1,
+      "riskReasons": [
+        "Renewable Energy sector (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-006",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/006",
+      "title": "Limestone mining lease, Sirohi near Desert National Park (demo)",
+      "proponent": "Demo Proponent 6",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Sirohi",
+      "location": "",
+      "areaHa": 47.3,
+      "areaRaw": "47.3",
+      "clearanceType": "Environmental",
+      "status": "Withdrawn",
+      "statusRaw": "Withdrawn",
+      "dateSubmitted": "2024-11-20",
+      "dateUpdated": "2025-09-20",
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 6,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Medium footprint, 47.3 ha (+1)",
+        "Mentions desert national park (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-011",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/011",
+      "title": "Marble and granite mining lease, Udaipur near Ranthambore (demo)",
+      "proponent": "Demo Proponent 11",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Udaipur",
+      "location": "",
+      "areaHa": 56.7,
+      "areaRaw": "56.7",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Under Process",
+      "dateSubmitted": "2024-06-20",
+      "dateUpdated": "2025-05-15",
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 6,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Medium footprint, 56.7 ha (+1)",
+        "Mentions ranthambore (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-021",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/021",
+      "title": "Cement plant expansion, Rajsamand (demo)",
+      "proponent": "Demo Proponent 21",
+      "sector": "Industrial",
+      "sectorRaw": "Industrial",
+      "district": "Rajsamand",
+      "location": "",
+      "areaHa": 61.9,
+      "areaRaw": "61.9",
+      "clearanceType": "Environmental",
+      "status": "Withdrawn",
+      "statusRaw": "Withdrawn",
+      "dateSubmitted": "2024-04-14",
+      "dateUpdated": "2025-04-17",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Industrial sector (+2)",
+        "Medium footprint, 61.9 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-018",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/018",
+      "title": "Sandstone quarry, Ajmer near Jawai (demo)",
+      "proponent": "Demo Proponent 18",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Ajmer",
+      "location": "",
+      "areaHa": 3.6,
+      "areaRaw": "3.6",
+      "clearanceType": "Environmental",
+      "status": "Returned",
+      "statusRaw": "Returned to proponent",
+      "dateSubmitted": "2024-03-21",
+      "dateUpdated": "2024-06-03",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 5,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Mentions jawai (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-027",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/027",
+      "title": "Wind-solar hybrid project, Sawai Madhopur (demo)",
+      "proponent": "Demo Proponent 27",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Wind",
+      "district": "Sawai Madhopur",
+      "location": "",
+      "areaHa": 23.4,
+      "areaRaw": "23.4",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Under Process",
+      "dateSubmitted": "2024-03-01",
+      "dateUpdated": "2024-09-24",
+      "extra": {},
+      "riskLevel": "Low",
+      "riskScore": 1,
+      "riskReasons": [
+        "Renewable Energy sector (+1)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-015",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/015",
+      "title": "Limestone mining lease, Sawai Madhopur near Jawai (demo)",
+      "proponent": "Demo Proponent 15",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Sawai Madhopur",
+      "location": "",
+      "areaHa": 46.3,
+      "areaRaw": "46.3",
+      "clearanceType": "Wildlife",
+      "status": "Proposed",
+      "statusRaw": "Submitted",
+      "dateSubmitted": "2024-01-05",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 8,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Medium footprint, 46.3 ha (+1)",
+        "Mentions jawai (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-024",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/024",
+      "title": "Solar power park, Pali (demo)",
+      "proponent": "Demo Proponent 24",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Solar",
+      "district": "Pali",
+      "location": "",
+      "areaHa": 42.8,
+      "areaRaw": "42.8",
+      "clearanceType": "Environmental",
+      "status": "Rejected",
+      "statusRaw": "Rejected",
+      "dateSubmitted": "2023-04-25",
+      "dateUpdated": "2024-02-09",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 2,
+      "riskReasons": [
+        "Renewable Energy sector (+1)",
+        "Medium footprint, 42.8 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-031",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/031",
+      "title": "Wind-solar hybrid project, Sawai Madhopur (demo)",
+      "proponent": "Demo Proponent 31",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Wind",
+      "district": "Sawai Madhopur",
+      "location": "",
+      "areaHa": 417.3,
+      "areaRaw": "417.3",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2023-04-23",
+      "dateUpdated": "2023-10-17",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Renewable Energy sector (+1)",
+        "Large footprint, 417.3 ha (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-043",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/043",
+      "title": "Limestone mining lease, Banswara near Desert National Park (demo)",
+      "proponent": "Demo Proponent 43",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Banswara",
+      "location": "",
+      "areaHa": 24.4,
+      "areaRaw": "24.4",
+      "clearanceType": "Environmental",
+      "status": "Approved",
+      "statusRaw": "EC Granted",
+      "dateSubmitted": "2023-02-27",
+      "dateUpdated": "2023-11-28",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 5,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Mentions desert national park (+2)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-030",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/030",
+      "title": "Marble and granite mining lease, Sawai Madhopur (demo)",
+      "proponent": "Demo Proponent 30",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Sawai Madhopur",
+      "location": "",
+      "areaHa": 473.7,
+      "areaRaw": "473.7",
+      "clearanceType": "Wildlife",
+      "status": "Under Review",
+      "statusRaw": "Recommended by committee",
+      "dateSubmitted": "2023-02-18",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 7,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Large footprint, 473.7 ha (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-032",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/032",
+      "title": "Cement plant expansion, Rajsamand (demo)",
+      "proponent": "Demo Proponent 32",
+      "sector": "Industrial",
+      "sectorRaw": "Industrial",
+      "district": "Rajsamand",
+      "location": "",
+      "areaHa": 43.9,
+      "areaRaw": "43.9",
+      "clearanceType": "Environmental",
+      "status": "Proposed",
+      "statusRaw": "Submitted",
+      "dateSubmitted": "2023-02-05",
+      "dateUpdated": "2024-02-11",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Industrial sector (+2)",
+        "Medium footprint, 43.9 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-042",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/042",
+      "title": "Common waste treatment facility, Ajmer near Ranthambore (demo)",
+      "proponent": "Demo Proponent 42",
+      "sector": "Waste & Sanitation",
+      "sectorRaw": "Waste",
+      "district": "Ajmer",
+      "location": "",
+      "areaHa": 21.4,
+      "areaRaw": "21.4",
+      "clearanceType": "Environmental",
+      "status": "Approved",
+      "statusRaw": "EC Granted",
+      "dateSubmitted": "2022-12-27",
+      "dateUpdated": "2023-12-30",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Waste & Sanitation sector (+1)",
+        "Mentions ranthambore (+2)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-035",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/035",
+      "title": "Rail line doubling, Barmer (demo)",
+      "proponent": "Demo Proponent 35",
+      "sector": "Railways",
+      "sectorRaw": "Railways",
+      "district": "Barmer",
+      "location": "",
+      "areaHa": 805.4,
+      "areaRaw": "805.4",
+      "clearanceType": "Wildlife",
+      "status": "Under Review",
+      "statusRaw": "Under examination",
+      "dateSubmitted": "2022-11-29",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 6,
+      "riskReasons": [
+        "Railways sector (+2)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Large footprint, 805.4 ha (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-003",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/003",
+      "title": "Common waste treatment facility, Karauli in the Aravalli range (demo)",
+      "proponent": "Demo Proponent 3",
+      "sector": "Waste & Sanitation",
+      "sectorRaw": "Waste",
+      "district": "Karauli",
+      "location": "",
+      "areaHa": 53.9,
+      "areaRaw": "53.9",
+      "clearanceType": "Environmental",
+      "status": "Withdrawn",
+      "statusRaw": "Withdrawn",
+      "dateSubmitted": "2022-10-05",
+      "dateUpdated": "2022-12-07",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Waste & Sanitation sector (+1)",
+        "Medium footprint, 53.9 ha (+1)",
+        "Mentions aravalli (+2)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-040",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/040",
+      "title": "Cement plant expansion, Karauli (demo)",
+      "proponent": "Demo Proponent 40",
+      "sector": "Industrial",
+      "sectorRaw": "Industrial",
+      "district": "Karauli",
+      "location": "",
+      "areaHa": 873.7,
+      "areaRaw": "873.7",
+      "clearanceType": "Wildlife",
+      "status": "Under Review",
+      "statusRaw": "Recommended by committee",
+      "dateSubmitted": "2022-09-03",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 6,
+      "riskReasons": [
+        "Industrial sector (+2)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Large footprint, 873.7 ha (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-038",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/038",
+      "title": "Township and commercial complex, Karauli (demo)",
+      "proponent": "Demo Proponent 38",
+      "sector": "Buildings & Townships",
+      "sectorRaw": "Building and construction",
+      "district": "Karauli",
+      "location": "",
+      "areaHa": 742.7,
+      "areaRaw": "742.7",
+      "clearanceType": "Environmental",
+      "status": "Withdrawn",
+      "statusRaw": "Withdrawn",
+      "dateSubmitted": "2022-07-21",
+      "dateUpdated": "2023-04-04",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Buildings & Townships sector (+1)",
+        "Large footprint, 742.7 ha (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-033",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/033",
+      "title": "Rail line doubling, Bhilwara (demo)",
+      "proponent": "Demo Proponent 33",
+      "sector": "Railways",
+      "sectorRaw": "Railways",
+      "district": "Bhilwara",
+      "location": "",
+      "areaHa": 48,
+      "areaRaw": "48",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Under Process",
+      "dateSubmitted": "2022-07-15",
+      "dateUpdated": "2022-12-23",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Railways sector (+2)",
+        "Medium footprint, 48 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-019",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/019",
+      "title": "Marble and granite mining lease, Karauli (demo)",
+      "proponent": "Demo Proponent 19",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Karauli",
+      "location": "",
+      "areaHa": 68.4,
+      "areaRaw": "68.4",
+      "clearanceType": "Environmental",
+      "status": "Withdrawn",
+      "statusRaw": "Withdrawn",
+      "dateSubmitted": "2022-07-12",
+      "dateUpdated": "2023-03-25",
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Medium footprint, 68.4 ha (+1)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-010",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/010",
+      "title": "Limestone mining lease, Alwar near Sariska (demo)",
+      "proponent": "Demo Proponent 10",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Alwar",
+      "location": "",
+      "areaHa": 16.6,
+      "areaRaw": "16.6",
+      "clearanceType": "Wildlife",
+      "status": "Under Review",
+      "statusRaw": "Pending with State Wildlife Board",
+      "dateSubmitted": "2022-05-29",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 7,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Mentions sariska (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-001",
+      "sources": [
+        "ec-state",
+        "ec-search"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan",
+        "https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA"
+      ],
+      "proposalNo": "DEMO/RJ/001",
+      "title": "Cement plant expansion, Kota (demo)",
+      "proponent": "Demo Proponent 1",
+      "sector": "Industrial",
+      "sectorRaw": "Industrial",
+      "district": "Kota",
+      "location": "",
+      "areaHa": 15.5,
+      "areaRaw": "15.5",
+      "clearanceType": "Environmental",
+      "status": "Proposed",
+      "statusRaw": "Submitted",
+      "dateSubmitted": "2022-02-28",
+      "dateUpdated": "2022-06-25",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 2,
+      "riskReasons": [
+        "Industrial sector (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-041",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/041",
+      "title": "Common waste treatment facility, Bhilwara (demo)",
+      "proponent": "Demo Proponent 41",
+      "sector": "Waste & Sanitation",
+      "sectorRaw": "Waste",
+      "district": "Bhilwara",
+      "location": "",
+      "areaHa": 44.4,
+      "areaRaw": "44.4",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2022-02-08",
+      "dateUpdated": "2022-07-30",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 2,
+      "riskReasons": [
+        "Waste & Sanitation sector (+1)",
+        "Medium footprint, 44.4 ha (+1)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-029",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/029",
+      "title": "Sandstone quarry, Nagaur near Desert National Park (demo)",
+      "proponent": "Demo Proponent 29",
+      "sector": "Mining",
+      "sectorRaw": "Mining of minerals",
+      "district": "Nagaur",
+      "location": "",
+      "areaHa": 30.7,
+      "areaRaw": "30.7",
+      "clearanceType": "Environmental",
+      "status": "Returned",
+      "statusRaw": "Returned to proponent",
+      "dateSubmitted": "2022-02-02",
+      "dateUpdated": "2022-08-13",
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 6,
+      "riskReasons": [
+        "Mining sector (+3)",
+        "Medium footprint, 30.7 ha (+1)",
+        "Mentions desert national park (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-037",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/037",
+      "title": "Transmission line and substation, Pali near Desert National Park (demo)",
+      "proponent": "Demo Proponent 37",
+      "sector": "Thermal & Power",
+      "sectorRaw": "Thermal power",
+      "district": "Pali",
+      "location": "",
+      "areaHa": 859.2,
+      "areaRaw": "859.2",
+      "clearanceType": "Environmental",
+      "status": "Under Review",
+      "statusRaw": "Appraisal pending",
+      "dateSubmitted": "2021-10-30",
+      "dateUpdated": "2022-03-11",
+      "extra": {},
+      "riskLevel": "Critical",
+      "riskScore": 7,
+      "riskReasons": [
+        "Thermal & Power sector (+3)",
+        "Large footprint, 859.2 ha (+2)",
+        "Mentions desert national park (+2)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-025",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/025",
+      "title": "Four-lane highway upgrade, Sirohi (demo)",
+      "proponent": "Demo Proponent 25",
+      "sector": "Roads & Highways",
+      "sectorRaw": "Highway",
+      "district": "Sirohi",
+      "location": "",
+      "areaHa": 63.1,
+      "areaRaw": "63.1",
+      "clearanceType": "Wildlife",
+      "status": "Under Review",
+      "statusRaw": "Pending with State Wildlife Board",
+      "dateSubmitted": "2021-07-24",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 5,
+      "riskReasons": [
+        "Roads & Highways sector (+2)",
+        "Wildlife clearance route, so protected area involved (+2)",
+        "Medium footprint, 63.1 ha (+1)"
+      ]
+    },
+    {
+      "id": "wl-demo-wl-045",
+      "sources": [
+        "fc-wildlife"
+      ],
+      "sourceUrls": [
+        "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx"
+      ],
+      "proposalNo": "DEMO/WL/045",
+      "title": "Canal lining and lift irrigation scheme, Sirohi (demo)",
+      "proponent": "Demo Proponent 45",
+      "sector": "Irrigation & Hydro",
+      "sectorRaw": "Irrigation",
+      "district": "Sirohi",
+      "location": "",
+      "areaHa": 20,
+      "areaRaw": "20",
+      "clearanceType": "Wildlife",
+      "status": "Rejected",
+      "statusRaw": "Rejected",
+      "dateSubmitted": "2021-06-29",
+      "dateUpdated": null,
+      "extra": {},
+      "riskLevel": "High",
+      "riskScore": 4,
+      "riskReasons": [
+        "Irrigation & Hydro sector (+2)",
+        "Wildlife clearance route, so protected area involved (+2)"
+      ]
+    },
+    {
+      "id": "ec-demo-rj-014",
+      "sources": [
+        "ec-state"
+      ],
+      "sourceUrls": [
+        "https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan"
+      ],
+      "proposalNo": "DEMO/RJ/014",
+      "title": "Solar power park, Ajmer (demo)",
+      "proponent": "Demo Proponent 14",
+      "sector": "Renewable Energy",
+      "sectorRaw": "Solar",
+      "district": "Ajmer",
+      "location": "",
+      "areaHa": 681.3,
+      "areaRaw": "681.3",
+      "clearanceType": "Environmental",
+      "status": "Approved",
+      "statusRaw": "EC Granted",
+      "dateSubmitted": "2021-04-12",
+      "dateUpdated": "2021-07-25",
+      "extra": {},
+      "riskLevel": "Medium",
+      "riskScore": 3,
+      "riskReasons": [
+        "Renewable Energy sector (+1)",
+        "Large footprint, 681.3 ha (+2)"
+      ]
+    }
+  ]
+}

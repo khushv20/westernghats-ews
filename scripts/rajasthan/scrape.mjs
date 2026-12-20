@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+// Pulls Rajasthan records from the three PARIVESH sources and writes public/data/rajasthan.json.
+//
+//   node scripts/rajasthan/scrape.mjs [--source ec-state|fc-wildlife|ec-search|all]
+//        [--max-pages 200] [--delay 800] [--out public/data/rajasthan.json]
+//
+// TLS: these hosts send an incomplete certificate chain. Never switch verification off.
+// Save the missing intermediate certificate with the root chain to a PEM file and run with
+//   NODE_EXTRA_CA_CERTS=/path/to/chain.pem
+// Behind an HTTPS proxy, also set NODE_USE_ENV_PROXY=1 (Node 22.21 or newer).
+import { writeFile, mkdir } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { load, readForm, formAction, applyFilters, findSubmit, findGrids, nextPageTarget } from "./parse.mjs";
+import { SOURCES, toRecord, mergeRecords } from "./normalize.mjs";
+
+const args = parseArgs(process.argv.slice(2));
+const OUT = resolve(args.out ?? "public/data/rajasthan.json");
+const MAX_PAGES = Number(args["max-pages"] ?? 200);
+const DELAY = Number(args.delay ?? 800);
+const WANT = (args.source ?? "all") === "all" ? Object.keys(SOURCES) : String(args.source).split(",");
+const BASE = args["base-url"]; // test hook: point the sources at a local mock server
+const UA = "westernghats-ews-research-scraper/0.2 (public records, low rate)";
+
+function parseArgs(argv) {
+  const o = {};
+  for (let i = 0; i < argv.length; i++) if (argv[i].startsWith("--")) o[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[++i] : "true";
+  return o;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+class Session {
+  jar = new Map();
+  async request(url, init = {}) {
+    await sleep(DELAY);
+    const headers = { "user-agent": UA, accept: "text/html,*/*", ...(init.headers ?? {}) };
+    if (this.jar.size) headers.cookie = [...this.jar].map(([k, v]) => `${k}=${v}`).join("; ");
+    const res = await fetch(url, { ...init, headers, redirect: "follow" });
+    for (const c of res.headers.getSetCookie?.() ?? []) {
+      const [pair] = c.split(";");
+      const i = pair.indexOf("=");
+      if (i > 0) this.jar.set(pair.slice(0, i).trim(), pair.slice(i + 1).trim());
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    return { html: await res.text(), url: res.url };
+  }
+  post(url, fields) {
+    return this.request(url, {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded", referer: url },
+      body: new URLSearchParams(fields).toString(),
+    });
+  }
+}
+
+async function scrapeSource(source) {
+  const s = new Session();
+  const note = { id: source.id, name: source.name, url: source.url, fetchedAt: null, rawCount: 0, pages: 0, status: "ok", filtersApplied: [] };
+  const rows = [];
+  try {
+    let page = await s.request(source.url);
+    let $ = load(page.html);
+    let grids = findGrids($, page.url);
+
+    // Pages that need a search first (state, year). Apply filters by option text and submit.
+    if (source.id !== "ec-state" || !grids.length) {
+      const fields = readForm($);
+      const applied = applyFilters($, fields, { state: "Rajasthan" });
+      const submit = findSubmit($);
+      if (applied.length && submit) {
+        fields[submit.name] = submit.value;
+        note.filtersApplied = applied;
+        page = await s.post(formAction($, page.url), fields);
+        $ = load(page.html);
+        grids = findGrids($, page.url);
+      }
+    }
+    if (!grids.length) throw new Error("No data table found. The page layout may differ from what the parser expects.");
+
+    const seen = new Set();
+    for (let n = 1; n <= MAX_PAGES; n++) {
+      const grid = findGrids($, page.url)[0];
+      if (!grid) break;
+      const sig = createHash("sha1").update(JSON.stringify(grid.rows.map((r) => r.cells))).digest("hex");
+      if (seen.has(sig)) break;
+      seen.add(sig);
+      for (const r of grid.rows) {
+        const rec = toRecord(grid.headers, r.cells, r.links, source);
+        if (rec) rows.push(rec);
+      }
+      note.pages = n;
+      process.stderr.write(`  ${source.id}: page ${n}, ${rows.length} rows\n`);
+      const next = nextPageTarget($);
+      if (!next) break;
+      const fields = readForm($);
+      fields.__EVENTTARGET = next.target;
+      fields.__EVENTARGUMENT = next.argument;
+      page = await s.post(formAction($, page.url), fields);
+      $ = load(page.html);
+    }
+    note.rawCount = rows.length;
+    note.fetchedAt = new Date().toISOString();
+  } catch (e) {
+    note.status = "error";
+    note.error = String(e?.cause?.code ? `${e.message} (${e.cause.code})` : e.message);
+    note.rawCount = rows.length;
+    process.stderr.write(`  ${source.id}: FAILED ${note.error}\n`);
+  }
+  return { note, rows };
+}
+
+const results = [];
+for (const id of WANT) {
+  if (!SOURCES[id]) throw new Error(`Unknown source ${id}`);
+  process.stderr.write(`Source ${id}\n`);
+  const src = BASE ? { ...SOURCES[id], url: BASE + new URL(SOURCES[id].url).pathname + new URL(SOURCES[id].url).search } : SOURCES[id];
+  results.push(await scrapeSource(src));
+}
+
+const records = mergeRecords(results.flatMap((r) => r.rows));
+const anyOk = results.some((r) => r.note.status === "ok" && r.note.rawCount > 0);
+if (!anyOk) {
+  process.stderr.write("No source returned rows. Leaving the existing data file untouched.\n");
+  process.exit(1);
+}
+const out = { meta: { mode: "live", generatedAt: new Date().toISOString(), recordCount: records.length, sources: results.map((r) => r.note) }, records };
+await mkdir(dirname(OUT), { recursive: true });
+await writeFile(OUT, JSON.stringify(out, null, 2));
+process.stderr.write(`Wrote ${records.length} records to ${OUT}\n`);
