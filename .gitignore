@@ -3,3 +3,5 @@ dist
 *.local
 .env
 scripts/rajasthan/.cache
+*.pem
+*.der

@@ -35,7 +35,8 @@ Load live data:
 NODE_EXTRA_CA_CERTS=./nic-chain.pem npm run rajasthan:scrape
 ```
 
-Options: `--source ec-state,fc-wildlife,ec-search`, `--max-pages 200`, `--delay 800`, `--out path`.
+Options: `--source ec-state,fc-wildlife,ec-search`, `--max-pages 200`, `--delay 800`, `--timeout 60000`, `--retries 4`, `--out path`.
+Slow or dropped connections and HTTP 5xx errors retry with a growing pause. Certificate errors fail at once.
 The command leaves the existing file untouched if no source returns rows.
 
 TLS: `environmentclearance.nic.in` sends an incomplete certificate chain (the Let's Encrypt intermediate is missing). Save the intermediate and root into `nic-chain.pem`. Do not disable certificate checks. Behind an HTTPS proxy, add `NODE_USE_ENV_PROXY=1`.
@@ -45,6 +46,10 @@ Pipeline (`scripts/rajasthan/`):
 - `parse.mjs`: reads ASP.NET forms, picks state and year filters by option text, finds the grid, follows the pager.
 - `normalize.mjs`: maps column headers by alias, normalises status, sector, date and area (to hectares), keeps unmapped columns under `extra`, scores risk, merges duplicates across sources.
 - `scrape.mjs`: CLI. `make-demo.mjs`: demo data.
+
+## Notes
+
+- Do not run `npm audit fix --force`. It downgrades `cheerio` to an old major version and breaks the scraper. The audit findings sit in build tooling and do not affect the scraper's use on public pages.
 
 ## Known limits
 

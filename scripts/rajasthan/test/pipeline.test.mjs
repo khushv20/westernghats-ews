@@ -134,3 +134,25 @@ test("scrape CLI walks form + pager on a mock site and writes merged output", as
     server.close();
   }
 });
+
+test("scrape CLI retries a 503 and still finishes", async () => {
+  const { server, base } = await start({ flaky: true });
+  try {
+    const dir = mkdtempSync(join(tmpdir(), "rj-"));
+    const out = join(dir, "out.json");
+    const script = fileURLToPath(new URL("../scrape.mjs", import.meta.url));
+    const r = await new Promise((resolve) => {
+      const child = spawn(process.execPath, [script, "--base-url", base, "--out", out, "--delay", "0", "--source", "ec-state", "--retries", "2"], {
+        env: { ...process.env, NODE_USE_ENV_PROXY: "", HTTPS_PROXY: "", https_proxy: "", HTTP_PROXY: "", NO_PROXY: "127.0.0.1" },
+      });
+      let stderr = "";
+      child.stderr.on("data", (d) => (stderr += d));
+      child.on("close", (status) => resolve({ status, stderr }));
+    });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stderr, /retry 1\/2/);
+    assert.equal(JSON.parse(readFileSync(out, "utf8")).meta.sources[0].rawCount, ROWS.length);
+  } finally {
+    server.close();
+  }
+});

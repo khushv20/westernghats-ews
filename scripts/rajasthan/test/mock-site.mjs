@@ -31,8 +31,8 @@ function grid(pageNo, rows) {
 const form = (inner) => `<html><body><form method="post" action="./page.aspx"><input type="hidden" name="__VIEWSTATE" value="vs"/><input type="hidden" name="__EVENTTARGET" value=""/><input type="hidden" name="__EVENTARGUMENT" value=""/>${inner}</form></body></html>`;
 const selects = `<select name="ddlState"><option value="0">-- Select --</option><option value="27">Goa</option><option value="24">Rajasthan</option></select><select name="ddlYear"><option value="">-- Select --</option><option value="-1">All</option><option value="2024">2024</option></select><input type="submit" name="btnSearch" value="Search"/>`;
 
-export function start() {
-  const state = { posts: [] };
+export function start({ flaky = false } = {}) {
+  const state = { posts: [], gets: 0 };
   const server = http.createServer((req, res) => {
     let body = "";
     req.on("data", (c) => (body += c));
@@ -42,6 +42,12 @@ export function start() {
       const url = new URL(req.url, "http://x");
       const needsSearch = !url.pathname.toLowerCase().includes("staterecord");
       if (req.method === "GET") {
+        state.gets++;
+        if (flaky && state.gets === 1) {
+          res.statusCode = 503;
+          res.end("busy");
+          return;
+        }
         res.end(form(needsSearch ? selects : grid(1, ROWS)));
         return;
       }

@@ -2,7 +2,7 @@
 // Pulls Rajasthan records from the three PARIVESH sources and writes public/data/rajasthan.json.
 //
 //   node scripts/rajasthan/scrape.mjs [--source ec-state|fc-wildlife|ec-search|all]
-//        [--max-pages 200] [--delay 800] [--out public/data/rajasthan.json]
+//        [--max-pages 200] [--delay 800] [--timeout 60000] [--retries 4] [--out public/data/rajasthan.json]
 //
 // TLS: these hosts send an incomplete certificate chain. Never switch verification off.
 // Save the missing intermediate certificate with the root chain to a PEM file and run with
@@ -11,6 +11,7 @@
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createHash } from "node:crypto";
+import { fetch, Agent, EnvHttpProxyAgent } from "undici";
 import { load, readForm, formAction, applyFilters, findSubmit, findGrids, nextPageTarget } from "./parse.mjs";
 import { SOURCES, toRecord, mergeRecords } from "./normalize.mjs";
 
@@ -18,6 +19,8 @@ const args = parseArgs(process.argv.slice(2));
 const OUT = resolve(args.out ?? "public/data/rajasthan.json");
 const MAX_PAGES = Number(args["max-pages"] ?? 200);
 const DELAY = Number(args.delay ?? 800);
+const TIMEOUT = Number(args.timeout ?? 60000); // government servers are slow. Node's default connect timeout is 10 s.
+const RETRIES = Number(args.retries ?? 4);
 const WANT = (args.source ?? "all") === "all" ? Object.keys(SOURCES) : String(args.source).split(",");
 const BASE = args["base-url"]; // test hook: point the sources at a local mock server
 const UA = "westernghats-ews-research-scraper/0.2 (public records, low rate)";
@@ -29,20 +32,37 @@ function parseArgs(argv) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const poolOptions = { connect: { timeout: TIMEOUT }, headersTimeout: TIMEOUT * 2, bodyTimeout: TIMEOUT * 2 };
+const dispatcher = process.env.HTTPS_PROXY || process.env.https_proxy ? new EnvHttpProxyAgent(poolOptions) : new Agent(poolOptions);
+const TRANSIENT = /UND_ERR|ECONNRESET|ETIMEDOUT|ECONNREFUSED|EAI_AGAIN|ENOTFOUND|socket|timeout/i;
+
 class Session {
   jar = new Map();
   async request(url, init = {}) {
     await sleep(DELAY);
     const headers = { "user-agent": UA, accept: "text/html,*/*", ...(init.headers ?? {}) };
     if (this.jar.size) headers.cookie = [...this.jar].map(([k, v]) => `${k}=${v}`).join("; ");
-    const res = await fetch(url, { ...init, headers, redirect: "follow" });
-    for (const c of res.headers.getSetCookie?.() ?? []) {
-      const [pair] = c.split(";");
-      const i = pair.indexOf("=");
-      if (i > 0) this.jar.set(pair.slice(0, i).trim(), pair.slice(i + 1).trim());
+    // Retry slow or dropped connections with a growing pause. Certificate and 4xx errors fail at once.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const res = await fetch(url, { ...init, headers, redirect: "follow", dispatcher });
+        for (const c of res.headers.getSetCookie?.() ?? []) {
+          const [pair] = c.split(";");
+          const i = pair.indexOf("=");
+          if (i > 0) this.jar.set(pair.slice(0, i).trim(), pair.slice(i + 1).trim());
+        }
+        if (res.status >= 500 && attempt <= RETRIES) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+        return { html: await res.text(), url: res.url };
+      } catch (e) {
+        const code = e?.cause?.code ?? e?.code ?? "";
+        const retryable = (TRANSIENT.test(`${code} ${e.message}`) || /^HTTP 5/.test(e.message)) && !/CERT|SIGNATURE|SELF_SIGNED/.test(String(code));
+        if (!retryable || attempt > RETRIES) throw e;
+        const wait = Math.min(30000, 2000 * 2 ** (attempt - 1));
+        process.stderr.write(`  retry ${attempt}/${RETRIES} in ${wait / 1000}s (${code || e.message})\n`);
+        await sleep(wait);
+      }
     }
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return { html: await res.text(), url: res.url };
   }
   post(url, fields) {
     return this.request(url, {
