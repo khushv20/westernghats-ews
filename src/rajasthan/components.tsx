@@ -37,7 +37,7 @@ export function ProvenanceBanner({ meta }: { meta: RajasthanDataset["meta"] }) {
         <AlertTitle>Live PARIVESH data, pulled {fmtStamp(meta.generatedAt)}</AlertTitle>
         <AlertDescription>
           {meta.recordCount.toLocaleString("en-IN")} proposals after merging duplicates across sources.
-          {failed.length > 0 && ` ${failed.length} source${failed.length > 1 ? "s" : ""} did not load: ${failed.map((f) => f.name).join("; ")}.`}
+          {failed.length > 0 && ` ${failed.length} source${failed.length > 1 ? "s" : ""} did not load fully: ${failed.map((f) => f.name).join("; ")}.`}
         </AlertDescription>
       </div>
     </Alert>

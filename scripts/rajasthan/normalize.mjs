@@ -26,8 +26,8 @@ export const SOURCES = {
 const HEADER_ALIASES = {
   proposalNo: ["proposalno", "proposalnumber", "proposalid", "fileno", "filenumber", "proposal", "prnumber", "applicationno", "srno"],
   title: ["projectname", "nameofproject", "nameoftheproject", "proposalname", "project", "title", "nameofproposal", "projecttitle"],
-  proponent: ["company", "companyname", "proponent", "projectproponent", "nameofproponent", "applicant", "nameofuseragency", "useragency", "agency", "nameofcompany"],
-  sector: ["category", "sector", "projectcategory", "projecttype", "typeofproject", "activity", "sectorname", "projectsector"],
+  proponent: ["company", "companyname", "proponent", "projectproponent", "companyproponent", "nameofproponent", "applicant", "nameofuseragency", "useragency", "agency", "nameofcompany"],
+  sector: ["category", "sector", "projectcategory", "projecttype", "activity", "sectorname", "projectsector"],
   district: ["district", "districtname"],
   location: ["location", "village", "site", "projectlocation", "placeofproject", "tehsil", "address"],
   area: ["area", "projectarea", "arealha", "areainha", "areaha", "totalarea", "forestlandha", "landrequirement", "areahectare", "areaofproject"],
@@ -183,6 +183,17 @@ export function toRecord(headers, cells, links, source) {
   });
   if (!mapped.title && !mapped.proposalNo) return null;
 
+  // PARIVESH lists carry one date per step instead of a single submitted or updated column.
+  const step = (label) => parseDate(extra[label]);
+  const ecGranted = step("Date of EC Granted");
+  const torGranted = step("Date of TOR Granted");
+  const submitted = step("Date of Submission for EC") ?? step("Date of Submission for TOR") ?? parseDate(mapped.dateSubmitted);
+  const updated = [parseDate(mapped.dateUpdated), ecGranted, torGranted, step("Proposal Accepted by MS")].filter(Boolean).sort().pop() ?? null;
+  // The online search has no status column, so read it from the grant dates.
+  const statusRaw = mapped.status || (ecGranted ? "EC granted" : torGranted ? "ToR granted" : "");
+  // Terms of Reference are an early step, not the clearance.
+  const status = !mapped.status && !ecGranted && torGranted ? "Under Review" : normalizeStatus(statusRaw);
+
   const title = mapped.title || mapped.proposalNo;
   const sector = normalizeSector(mapped.sector, title);
   const rec = {
@@ -199,10 +210,10 @@ export function toRecord(headers, cells, links, source) {
     areaHa: parseAreaHa(mapped.area),
     areaRaw: mapped.area || "",
     clearanceType: source.clearanceType,
-    status: normalizeStatus(mapped.status),
-    statusRaw: mapped.status || "",
-    dateSubmitted: parseDate(mapped.dateSubmitted),
-    dateUpdated: parseDate(mapped.dateUpdated),
+    status,
+    statusRaw,
+    dateSubmitted: submitted,
+    dateUpdated: updated,
     extra,
   };
   const risk = assessRisk(rec);

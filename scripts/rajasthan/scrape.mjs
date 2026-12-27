@@ -12,7 +12,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { fetch, Agent, EnvHttpProxyAgent } from "undici";
-import { load, readForm, formAction, applyFilters, findSubmit, findGrids, nextPageTarget } from "./parse.mjs";
+import { load, readForm, formAction, applyFilters, findSubmit, findGrids, nextPageTarget, claimedTotal, listLinks } from "./parse.mjs";
 import { SOURCES, toRecord, mergeRecords } from "./normalize.mjs";
 
 const args = parseArgs(process.argv.slice(2));
@@ -73,6 +73,45 @@ class Session {
   }
 }
 
+// Reads every page of the grid on `page`. Fails if the page claims more rows than were read.
+async function readGrid(s, source, page, rows, note) {
+  let $ = load(page.html);
+  if (!findGrids($, page.url).length) throw new Error("No data table found. The page layout may differ from what the parser expects.");
+  const total = claimedTotal($);
+  const seen = new Set();
+  let read = 0;
+  let more = false;
+  for (let n = 1; n <= MAX_PAGES; n++) {
+    const grid = findGrids($, page.url)[0];
+    if (!grid) break;
+    const sig = createHash("sha1").update(JSON.stringify(grid.rows.map((r) => r.cells))).digest("hex");
+    if (seen.has(sig)) break;
+    seen.add(sig);
+    for (const r of grid.rows) {
+      const rec = toRecord(r.headers ?? grid.headers, r.cells, r.links, source);
+      if (rec) {
+        rows.push(rec);
+        read++;
+      }
+    }
+    note.pages++;
+    process.stderr.write(`  ${source.id}: page ${n}, ${read}${total ? ` of ${total}` : ""} rows\n`);
+    const next = nextPageTarget($);
+    more = Boolean(next);
+    if (!next || n === MAX_PAGES) break;
+    const fields = readForm($);
+    fields.__EVENTTARGET = next.target;
+    fields.__EVENTARGUMENT = next.argument;
+    page = await s.post(formAction($, page.url), fields);
+    $ = load(page.html);
+  }
+  if (!read) throw new Error("A data table loaded but no row could be read.");
+  // Stopping at --max-pages is the user's choice. Any other shortfall is a fault.
+  if (total && read < total && !(more && seen.size === MAX_PAGES)) throw new Error(`Read ${read} of ${total} rows.`);
+}
+
+const describe = (e) => String(e?.cause?.code ? `${e.message} (${e.cause.code})` : e.message);
+
 async function scrapeSource(source) {
   const s = new Session();
   const note = { id: source.id, name: source.name, url: source.url, fetchedAt: null, rawCount: 0, pages: 0, status: "ok", filtersApplied: [] };
@@ -80,52 +119,47 @@ async function scrapeSource(source) {
   try {
     let page = await s.request(source.url);
     let $ = load(page.html);
-    let grids = findGrids($, page.url);
 
-    // Pages that need a search first (state, year). Apply filters by option text and submit.
-    if (source.id !== "ec-state" || !grids.length) {
-      const fields = readForm($);
-      const applied = applyFilters($, fields, { state: "Rajasthan" });
-      const submit = findSubmit($);
-      if (applied.length && submit) {
-        fields[submit.name] = submit.value;
-        note.filtersApplied = applied;
-        page = await s.post(formAction($, page.url), fields);
-        $ = load(page.html);
-        grids = findGrids($, page.url);
-      }
-    }
-    if (!grids.length) throw new Error("No data table found. The page layout may differ from what the parser expects.");
-
-    const seen = new Set();
-    for (let n = 1; n <= MAX_PAGES; n++) {
-      const grid = findGrids($, page.url)[0];
-      if (!grid) break;
-      const sig = createHash("sha1").update(JSON.stringify(grid.rows.map((r) => r.cells))).digest("hex");
-      if (seen.has(sig)) break;
-      seen.add(sig);
-      for (const r of grid.rows) {
-        const rec = toRecord(grid.headers, r.cells, r.links, source);
-        if (rec) rows.push(rec);
-      }
-      note.pages = n;
-      process.stderr.write(`  ${source.id}: page ${n}, ${rows.length} rows\n`);
-      const next = nextPageTarget($);
-      if (!next) break;
-      const fields = readForm($);
-      fields.__EVENTTARGET = next.target;
-      fields.__EVENTARGUMENT = next.argument;
-      page = await s.post(formAction($, page.url), fields);
+    // The state record page shows its counts in an iframe. Each count links to a list.
+    const frame = $("iframe[src*='HomeState']").attr("src");
+    if (frame) {
+      page = await s.request(new URL(frame, page.url).toString());
       $ = load(page.html);
     }
-    note.rawCount = rows.length;
+    const lists = listLinks($, page.url);
+    if (lists.length) {
+      const failed = [];
+      for (const [i, list] of lists.entries()) {
+        process.stderr.write(`  ${source.id}: list ${i + 1} of ${lists.length}\n`);
+        try {
+          await readGrid(s, source, await s.request(list.url), rows, note);
+        } catch (e) {
+          failed.push(`list ${i + 1}: ${describe(e)}`);
+          process.stderr.write(`  ${source.id}: list ${i + 1} FAILED ${describe(e)}\n`);
+        }
+      }
+      if (failed.length) throw new Error(`${failed.length} of ${lists.length} lists incomplete. ${failed.join("; ")}`);
+    } else {
+      // Pages that need a search first (state, year). Apply filters by option text and submit.
+      if (source.id !== "ec-state" || !findGrids($, page.url).length) {
+        const fields = readForm($);
+        const applied = applyFilters($, fields, { state: "Rajasthan" });
+        const submit = findSubmit($);
+        if (applied.length && submit) {
+          fields[submit.name] = submit.value;
+          note.filtersApplied = applied;
+          page = await s.post(formAction($, page.url), fields);
+        }
+      }
+      await readGrid(s, source, page, rows, note);
+    }
     note.fetchedAt = new Date().toISOString();
   } catch (e) {
     note.status = "error";
-    note.error = String(e?.cause?.code ? `${e.message} (${e.cause.code})` : e.message);
-    note.rawCount = rows.length;
+    note.error = describe(e);
     process.stderr.write(`  ${source.id}: FAILED ${note.error}\n`);
   }
+  note.rawCount = rows.length;
   return { note, rows };
 }
 

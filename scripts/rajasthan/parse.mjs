@@ -70,10 +70,13 @@ export function findSubmit($) {
 // All data tables on the page. A grid is a table with a header row and at least one body row.
 export function findGrids($, pageUrl) {
   const grids = [];
+  const hasHeaderRow = (t) => $(t).find("> tbody > tr, > tr").toArray().some((r) => $(r).find("> th").length >= 2);
   $("table").each((_, tbl) => {
     const $t = $(tbl);
+    // Tables inside a data grid's cells hold one record's fields. They are not grids.
+    if ($t.parents("table").toArray().some(hasHeaderRow)) return;
     // Skip layout tables that wrap other tables. A grid's own pager is a nested table, so ignore those.
-    const wraps = $t.find("table").toArray().some((n) => !$(n).closest("tr").find("a[href*='Page$']").length);
+    const wraps = !hasHeaderRow(tbl) && $t.find("table").toArray().some((n) => !$(n).closest("tr").find("a[href*='Page$']").length);
     if (wraps) return;
     const rows = $t.find("> tbody > tr, > tr").toArray();
     if (rows.length < 2) return;
@@ -93,11 +96,54 @@ export function findGrids($, pageUrl) {
         .map((a) => $(a).attr("href"))
         .filter((h) => h && !h.startsWith("javascript:") && !h.startsWith("#"))
         .map((h) => new URL(h, pageUrl).toString());
-      body.push({ cells: cells.map((c) => text($(c))), links });
+      body.push({ ...readCells($, headers, cells), links });
     }
     if (body.length) grids.push({ headers, rows: body });
   });
   return grids.sort((a, b) => b.rows.length - a.rows.length);
+}
+
+// Columns such as "Proposal Details" hold a small "label : value" table. Turn each label into a column.
+const LABEL_COLUMNS = /proposal details|location|important dates/i;
+const DROP_COLUMNS = /^(s\.? ?no\.?)$|attached files|timeline/i;
+
+function readCells($, headers, cells) {
+  const nested = cells.some((c, i) => LABEL_COLUMNS.test(headers[i] ?? "") && $(c).find("table").length);
+  if (!nested) return { cells: cells.map((c) => text($(c))) };
+  const out = { headers: [], cells: [] };
+  cells.forEach((c, i) => {
+    const header = headers[i] ?? "";
+    if (DROP_COLUMNS.test(header)) return;
+    if (LABEL_COLUMNS.test(header) && $(c).find("table").length) {
+      $(c)
+        .find("tr")
+        .each((_, tr) => {
+          const tds = $(tr).children("td").toArray().map((td) => text($(td)));
+          if (tds.length === 3 && tds[1] === ":") {
+            out.headers.push(tds[0]);
+            out.cells.push(tds[2]);
+          }
+        });
+      return;
+    }
+    out.headers.push(header);
+    out.cells.push(text($(c)));
+  });
+  return out;
+}
+
+// The count a result page claims, for checking that every row was read.
+export function claimedTotal($) {
+  const m = $("body").text().match(/(\d+)\s+Proposals? has been Found/i);
+  return m ? Number(m[1]) : null;
+}
+
+// Dashboard counts that link to a proposal list. Zero counts are skipped.
+export function listLinks($, pageUrl) {
+  return $("a[href*='online_track_proposal']")
+    .toArray()
+    .map((a) => ({ url: new URL($(a).attr("href"), pageUrl).toString(), count: Number(text($(a))) }))
+    .filter((l) => l.count > 0);
 }
 
 function isPagerRow($, $r) {
@@ -111,7 +157,8 @@ export function nextPageTarget($) {
   $("tr").each((_, tr) => {
     const $tr = $(tr);
     const anchors = $tr.find("a[href*='Page$']");
-    if (!anchors.length) return;
+    // Only the pager's own row. An outer row would read serial numbers as the current page.
+    if (!anchors.length || $tr.find("tr").find("a[href*='Page$']").length) return;
     const row = $tr.find("td table td, td").toArray();
     for (const cell of row) {
       const $c = $(cell);

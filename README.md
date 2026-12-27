@@ -37,6 +37,9 @@ NODE_EXTRA_CA_CERTS=./nic-chain.pem npm run rajasthan:scrape
 
 Options: `--source ec-state,fc-wildlife,ec-search`, `--max-pages 200`, `--delay 800`, `--timeout 60000`, `--retries 4`, `--out path`.
 Slow or dropped connections and HTTP 5xx errors retry with a growing pause. Certificate errors fail at once.
+The state record page is a dashboard. The scraper opens its iframe, then every list with a count above zero. These lists are large and slow, so a full run takes a long time.
+The online search covers proposals received after 04-07-2014 only, which is the page's default.
+A source is marked as failed if it reads fewer rows than the page claims.
 The command leaves the existing file untouched if no source returns rows.
 
 TLS: `environmentclearance.nic.in` sends an incomplete certificate chain (the Let's Encrypt intermediate is missing). Save the intermediate and root into `nic-chain.pem`. Do not disable certificate checks. Behind an HTTPS proxy, add `NODE_USE_ENV_PROXY=1`.
@@ -53,6 +56,7 @@ Pipeline (`scripts/rajasthan/`):
 
 ## Known limits
 
-- The scraper is tested against a synthetic mock of an ASP.NET grid (form, filters, three pages). It has not run against the live portals yet. Column headers or filter names there may differ. Unmapped columns are kept, and a missing table fails with a clear error. Expect one tuning pass on first live run.
+- The tests use synthetic pages. The live portals can change their layout without notice.
+- The online search has no status column. Status comes from the EC and ToR grant dates.
 - Risk level is an indicative screen from sector, area, clearance route and protected-area place names. It is not an impact assessment. Rules are in `assessRisk` in `normalize.mjs`.
 - "Recommended" by a committee maps to Under Review, since it is not the final decision.

@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { load, readForm, applyFilters, findSubmit, findGrids, nextPageTarget } from "../parse.mjs";
+import { load, readForm, applyFilters, findSubmit, findGrids, nextPageTarget, claimedTotal, listLinks } from "../parse.mjs";
 import { mapHeaders, parseDate, parseAreaHa, normalizeStatus, normalizeSector, assessRisk, toRecord, mergeRecords, SOURCES } from "../normalize.mjs";
 import { start, ROWS } from "./mock-site.mjs";
 
@@ -155,4 +155,27 @@ test("scrape CLI retries a 503 and still finishes", async () => {
   } finally {
     server.close();
   }
+});
+
+test("parse: label tables inside grid cells become columns, and the pager is followed", () => {
+  const box = (pairs) => `<table>${pairs.map(([k, v]) => `<tr><td><b>${k}</b></td><td>:</td><td>${v}</td></tr>`).join("")}</table>`;
+  const $ = load(`<body>2 Proposal has been Found<table><tr><td colspan=3><table><tr><td><span>1</span></td><td><a href="javascript:__doPostBack('gv','Page$2')">2</a></td></tr></table></td></tr>
+    <tr><th>S.No</th><th>Proposal Details</th><th>Important Dates</th></tr>
+    <tr><td>7</td><td>${box([["Proposal No", "P/7"], ["Proposal Name", "Quarry"]])}</td><td>${box([["Date of TOR Granted", "05 Aug 2021"]])}</td></tr></table></body>`);
+  const grids = findGrids($, "http://h/p");
+  assert.equal(grids.length, 1);
+  const [row] = grids[0].rows;
+  const rec = toRecord(row.headers, row.cells, row.links, SOURCES["ec-search"]);
+  assert.equal(rec.proposalNo, "P/7");
+  assert.equal(rec.title, "Quarry");
+  assert.equal(rec.status, "Under Review"); // Terms of Reference are not a clearance
+  assert.equal(rec.statusRaw, "ToR granted");
+  assert.equal(rec.dateUpdated, "2021-08-05");
+  assert.equal(claimedTotal($), 2);
+  assert.equal(nextPageTarget($).argument, "Page$2");
+});
+
+test("parse: dashboard links with a zero count are skipped", () => {
+  const $ = load(`<a href="online_track_proposal_state.aspx?a=1"><span>12</span></a><a href="online_track_proposal_state.aspx?a=2">0</a>`);
+  assert.deepEqual(listLinks($, "http://h/x/y.aspx"), [{ url: "http://h/x/online_track_proposal_state.aspx?a=1", count: 12 }]);
 });
