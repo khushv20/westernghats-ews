@@ -11,7 +11,7 @@ export const SOURCES = {
   "fc-wildlife": {
     id: "fc-wildlife",
     name: "Wildlife Clearance: Online status",
-    url: "https://forestsclearance.nic.in/Wildnew_Online_Status.aspx",
+    url: "https://forestsclearance.nic.in/Wildnew_Online_Status_New.aspx",
     clearanceType: "Wildlife",
   },
   "ec-search": {

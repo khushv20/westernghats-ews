@@ -24,7 +24,7 @@ Admin login (demo only, runs in the browser, protects nothing): `admin` / `admin
 Sources:
 
 1. https://environmentclearance.nic.in/Staterecord.aspx?State_Name=Rajasthan
-2. https://forestsclearance.nic.in/Wildnew_Online_Status.aspx
+2. https://forestsclearance.nic.in/Wildnew_Online_Status_New.aspx
 3. https://environmentclearance.nic.in/onlinesearch_parivesh.aspx?pid=ecg&status=NA (state Rajasthan, all years)
 
 The file in the repo is DEMO data from `npm run rajasthan:demo`. Every record is synthetic, and the tab shows a warning banner while `meta.mode` is `demo`.
