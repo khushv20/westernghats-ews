@@ -57,6 +57,8 @@ Pipeline (`scripts/rajasthan/`):
 ## Known limits
 
 - The tests use synthetic pages. The live portals can change their layout without notice.
+- State record lists hold fewer rows than the dashboard counts. Checked 28 Dec 2026: EC Granted 5546 on the dashboard, 1480 in the list. Year filters on the Withdraw list add up to the list total, not the dashboard total. Some lists return no table at all. The "upto 04-07-2014" option redirects to another page.
+- No environmental record in the pull has a proposal number from after 2022. Treat recent state activity as missing.
 - The online search has no status column. Status comes from the EC and ToR grant dates.
 - Risk level is an indicative screen from sector, area, clearance route and protected-area place names. It is not an impact assessment. Rules are in `assessRisk` in `normalize.mjs`.
 - "Recommended" by a committee maps to Under Review, since it is not the final decision.
